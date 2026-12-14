@@ -29,13 +29,21 @@
                 <div class="login-card__input-wrapper">
                   <div class="login-card__input-wrapper-left">
                     <label for="password" class="login-card__input-title">Password</label>
-                    <input id="password" type="password" class="login-card__input" placeholder="" />
+                    <input
+                      id="password"
+                      [type]="showPassword() ? 'text' : 'password'"
+                      class="login-card__input"
+                      placeholder=""
+                    />
                   </div>
                   <div class="login-card__input-wrapper-right">
                     <button
                       type="button"
                       class="login-card__input-eye"
-                      aria-label="Show or hide password"
+                      [class.login-card__input-eye--visible]="showPassword()"
+                      [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                      [attr.aria-pressed]="showPassword()"
+                      (click)="togglePasswordVisibility()"
                     ></button>
                   </div>
                 </div>

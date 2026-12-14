@@ -74,7 +74,8 @@
               cursor: pointer;
               transition: background-image 0.2s ease;
 
-              &:hover {
+              &:hover,
+              &--visible {
                 background-image: url('/public/eye-open.svg');
               }
             }
